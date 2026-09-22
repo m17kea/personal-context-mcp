@@ -1,0 +1,26 @@
+{
+  "fixture_type": "synthetic-email-candidates/v1",
+  "generated_at": "2026-09-10T12:00:00Z",
+  "actions": [
+    {
+      "provider": "gmail",
+      "account": "synthetic-account-one",
+      "message_id": "message-001",
+      "action_id": "action-001",
+      "title": "Review the fictional project agenda",
+      "source_resource": "https://example.invalid/mail/message-001",
+      "pc_task_status": "proposed",
+      "due_date": "2026-09-14"
+    },
+    {
+      "provider": "example-mail",
+      "account": "synthetic-account-two",
+      "message_id": "message-001",
+      "action_id": "action-001",
+      "title": "Confirm attendance at the fictional workshop",
+      "source_resource": "https://example.invalid/mail/workshop",
+      "pc_task_status": "proposed",
+      "due_date": null
+    }
+  ]
+}

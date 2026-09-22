@@ -1,0 +1,22 @@
+{
+  "name": "personal-context",
+  "version": "0.2.4+codex.20260922203932",
+  "description": "Canonical OKF sections, selective export and portable context recovery prototypes.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Personal Context contributors"
+  },
+  "license": "Apache-2.0",
+  "interface": {
+    "displayName": "Personal Context",
+    "shortDescription": "Work memory and context recovery.",
+    "longDescription": "Read and maintain canonical OKF sections, prepare reviewed selectively encrypted exports, and recover context and repositories through a separately packaged runtime. Includes guarded legacy recovery tools. General MCP transport, Gmail, automatic sync, full project commands and prioritisation remain planned.",
+    "developerName": "Personal Context contributors",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Restore my Personal Context on this machine.",
+      "Record this project in my personal context."
+    ]
+  }
+}

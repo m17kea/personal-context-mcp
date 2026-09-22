@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install project dependencies
+        run: python -m pip install .
+      - name: Install verified age for synthetic encryption tests
+        run: |
+          python - <<'PY'
+          import hashlib, os, tarfile, urllib.request
+          from pathlib import Path
+          archive = Path(os.environ['RUNNER_TEMP']) / 'age-v1.3.2.tar.gz'
+          urllib.request.urlretrieve('https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-amd64.tar.gz', archive)
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10'
+          destination = Path(os.environ['RUNNER_TEMP']) / 'age'
+          destination.mkdir()
+          with tarfile.open(archive) as bundle:
+              for name in ('age/age', 'age/age-keygen'):
+                  member = bundle.getmember(name)
+                  assert member.isfile()
+                  output = destination / Path(name).name
+                  output.write_bytes(bundle.extractfile(member).read())
+                  output.chmod(0o755)
+          PY
+      - name: Test capture, privacy boundaries and offline demo
+        env:
+          PYTHONPATH: src
+          PERSONAL_CONTEXT_AGE_TEST_BINARY: ${{ runner.temp }}/age/age
+        run: python -m unittest discover -s tests -v
+      - name: Build standalone plugin
+        run: |
+          python scripts/build_plugin.py --output "$RUNNER_TEMP/personal-context-plugin"
+          python -I -S "$RUNNER_TEMP/personal-context-plugin/scripts/cli.py" plugin status
+      - name: Render synthetic example
+        env:
+          PYTHONPATH: src
+        run: python -m personal_context_mcp demo --input examples/email-candidates.json --output "$RUNNER_TEMP/personal-context-demo"

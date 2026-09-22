@@ -1,0 +1,31 @@
+# Local-only capture bootstrap, working data and secrets. Not an encryption boundary.
+/.local/
+/private/
+/data/
+/output/
+/context/
+.env
+.env.*
+!.env.example
+*credentials*.json
+*token*.json
+*.pem
+*.key
+*.sqlite*
+*.db
+*.eml
+*.mbox
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/.codex/hooks.json
+.pytest_cache/
+.coverage
+
+# Generated self-contained plugin runtime; built by scripts/build_plugin.py.
+/plugins/personal-context/runtime/
+/plugins/personal-context/LICENSE
+/plugins/personal-context/runtime-manifest.json

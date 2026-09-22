@@ -1,0 +1,23 @@
+{
+  "files": {
+    "LICENSE.md": {
+      "bytes": 11359,
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "upstream_path": "LICENSE.md"
+    },
+    "specification.md": {
+      "bytes": 37748,
+      "sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101",
+      "upstream_path": "SPEC.md"
+    }
+  },
+  "format": "personal-context-vendored-reference/v1",
+  "license": "Apache-2.0",
+  "modifications": "None; specification and license are byte-for-byte upstream copies.",
+  "name": "Open Knowledge Format",
+  "repository": "https://github.com/GoogleCloudPlatform/open-knowledge-format",
+  "retrieved_at": "2026-09-22T20:20:32.586955+00:00",
+  "revision": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+  "upgrades": "Explicit reviewed revision changes only; normal skill use never fetches upstream.",
+  "version": "0.2"
+}
