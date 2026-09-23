@@ -1,7 +1,7 @@
 # Conversation capture and specification-driven development
 
 Status: historical capture design researched 2026-09-10 and revised 2026-09-19.
-On 2026-09-20, [agent-owned context](agent-context.md) superseded automatic
+On 2026-09-20, [agent-owned context](../.okf/context/memory/agent-owned-context.md) superseded automatic
 conversation ingestion and archive summarisation as the default. The agent doing
 the work now supplies curated intent to its repository, with explicit project
 commands for repository-free work. The collector stages below describe an

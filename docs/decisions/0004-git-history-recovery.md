@@ -3,7 +3,7 @@
 Date: 2026-09-18. Requirements: PC-001, PC-009, PC-010, PC-019.
 Status: revised design recommendation following the owner's challenge to the extra backup repository. This records the proposed simplification; it does not claim a storage migration or remote configuration.
 
-Update 2026-09-19: the two-repository recommendation remains. The subsequent [memory-first decision](0005-memory-first-plugin.md) replaces blanket encryption with readable ordinary records and encrypted sensitive/unclassified records. The original recommendation below records the earlier design; the current exporter still encrypts every record.
+Update 2026-09-19: the two-repository recommendation remains. The subsequent [memory-first decision](../../.okf/context/memory/decisions/memory-before-email.md) replaces blanket encryption with readable ordinary records and encrypted sensitive/unclassified records. The original recommendation below records the earlier design; the current exporter still encrypts every record.
 
 The public implementation repository and private context repository remain separate. The MVP can keep encrypted curated knowledge and retained source events in different namespaces within the same private `personal-context` repository. Git commits supply coherent historical versions; a third repository and a separate backup service are not required to provide those versions.
 

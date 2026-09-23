@@ -1,13 +1,18 @@
+---
+type: Reference
+title: Context maintained by the working agent
+---
 # Context maintained by the working agent
 
-Status: proposed implementation of the 2026-09-20 user direction. Requirements
-PC-034–PC-036 refine PC-011, PC-020–PC-021 and PC-024–PC-031. This supersedes
-automatic conversation ingestion and archive-triggered summarisation as the
-default product workflow. Existing capture and migration prototypes remain
-available; no new background collector is required by this design. The accepted
-PC-051 ownership refinement below is implemented; its local migration and
-plugin skill update are applied and verified. The higher-level commit and
-project/task workflows remain planned.
+Requirements PC-034–PC-036 refine PC-011, PC-020–PC-021 and PC-024–PC-031.
+The working-agent direction is accepted. Scoped memory routing and canonical
+ownership are implemented; the staged commit helper and coordinated project/task
+interactions described below remain planned. This supersedes automatic ingestion
+and archive-triggered summarisation as the default workflow. Explicit legacy
+capture and migration tools remain available.
+
+See [the ownership decision](decisions/agent-owned-context.md) for rationale and
+[routing](routing.md) for the implemented memory contract.
 
 ## Where knowledge belongs
 
@@ -27,7 +32,7 @@ projects, repositories and tasks. Decisions retain their type in their owning
 scope; there is no central cross-project decisions catchall. Repository-local
 `.okf/decisions/` already has a repository owner and remains a valid convention.
 One authority supplies the rationale; other scopes link to it. Do not create a
-Project merely to file a choice. See [the ownership guide](canonical-context.md#decision-ownership).
+Project merely to file a choice. See [the ownership guide](../../../docs/canonical-context.md#decision-ownership).
 
 The active checkout/worktree determines the repository destination. A conversation
 can work on more than one repository, so bind each change to its actual checkout
@@ -58,7 +63,7 @@ what changed, decisions or existing rationale, verification and remaining gaps.
 Link to changed files and stable symbols; use line numbers only as optional hints.
 Separate proposed work from completed behavior and report unrun checks.
 
-A proposed layout is:
+One possible layout for another repository is:
 
 ```text
 .okf/
@@ -82,7 +87,11 @@ Structural checks cannot prove that prose faithfully describes the change; the
 working agent and normal review remain responsible for that judgment.
 
 The code and notes are committed together through the repository's normal
-workflow. A proposed commit trailer is:
+workflow. When a proposal was created, retain it as a typed OKF Reference and
+include it with that implementation commit, recording the actual completed
+scope, validation and remaining work. Preserve the reviewed intent; record
+substantive changes explicitly. See [the proposal-retention decision](decisions/retain-proposals-with-work.md)
+(PC-059). This is working-agent guidance; deterministic enforcement remains planned. A proposed commit trailer is:
 
 ```text
 OKF-Intent: .okf/changes/add-provider-retries.md
@@ -116,7 +125,7 @@ open decisions/questions and unfinished checkpoints. User admission of an agent
 proposal as a candidate does not accept a commitment or authorize implementation.
 New tasks and admitted candidates trigger bounded same-chat comparison; retries
 do not cause repeated prompts. Preference remains separate from execution readiness,
-so blocked work can retain high preference. See [tasks and priorities](tasks-and-priorities.md)
+so blocked work can retain high preference. See [tasks and priorities](../../../docs/tasks-and-priorities.md)
 for source ownership, informative selection, correction/rebuild and proposed
 interaction defaults (PC-037–PC-044).
 

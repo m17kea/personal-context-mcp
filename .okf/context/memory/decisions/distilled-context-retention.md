@@ -1,3 +1,9 @@
+---
+type: Decision
+title: Withdraw bulk conversation exports from current personal context
+status: stable
+tags: [retention, memory, recovery, migration]
+---
 # Withdraw bulk conversation exports from current personal context
 
 Date: 2026-09-20. Requirements: PC-019, PC-024, PC-028–PC-031, PC-034–PC-044.
@@ -8,7 +14,7 @@ The owner requests cleanup of conversations no longer needed in personal-context
 and intends to use the future explicit commands to import relevant knowledge.
 This follows the move to context curated by the working agent. The supplied
 preference-learning summary is handled separately by
-[decision 0018](0018-pairwise-preference-learning.md).
+[decision 0018](../../../../docs/decisions/0018-pairwise-preference-learning.md).
 
 The earlier request for approval before each proposed change still applies.
 The owner explicitly approved the concrete cleanup plan after candidate
@@ -38,7 +44,7 @@ previous Git revisions and external local archives/staging are outside this
 cleanup. This is not history erasure, a commit/push, automatic ingestion, or
 implementation of the new project/task commands.
 
-## Verification and status
+## Historical verification on 2026-09-20
 
 The approved cleanup was applied and verified locally on 2026-09-20. It removed
 1,813 files and all 501 planned empty directories, replaced 25 files and added
@@ -67,8 +73,14 @@ each attempt. A synthetic same-filesystem reproduction confirmed the enumeration
 issue. The successful application used a fresh descriptor for each snapshot,
 checked against the still-locked root identity; the exact approved plan and all
 content checks were retained. Earlier failure receipts and recovery backups
-remain intact. This was an application-local correction; the reusable refresh
-module still needs a separately reviewed fix and regression coverage.
+remain intact. At that milestone the correction was application-local. The current
+[refresh implementation](../../../../src/personal_context_mcp/context_refresh.py)
+now opens a fresh snapshot descriptor while checking it against the still-locked
+root identity. The incident is historical evidence, not an outstanding claim
+that the reusable module still lacks this correction.
 
-The older nested-conversation candidate remains unapplied and is not part of
-the new default. External staging and earlier Git history are still retained.
+At that milestone the older nested-conversation candidate was unapplied and
+external staging and earlier Git history were retained. These are dated recovery
+observations, not the current repository inventory. The later
+[source publication](../../../decisions/initial-public-source-publication.md)
+does not broaden this cleanup's original approval boundary.

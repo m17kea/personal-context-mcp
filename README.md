@@ -28,6 +28,10 @@ migration history remain in the [plan](docs/plan.md) and [specification](docs/sp
 
 ## Start here
 
+Start with this repository's [OKF project knowledge](.okf/index.md). The
+[memory topic](.okf/context/memory/index.md) is the representative documentation
+migration; other topics remain at their existing paths pending review.
+
 The private `personal-context` repository is an OKF bundle rooted at `index.md`.
 Canonical typed Markdown owns work/agent knowledge, repository rows, project
 membership and source/name provenance. The current profile has five roots:
@@ -41,12 +45,12 @@ notes stay readable, while export metadata and any sensitive payloads live under
 configuration is outside the store. This implementation repository keeps its
 normal code layout.
 
-- [Plugin-owned memory operation](docs/memory-takeover.md) — scoped routing, generic repository OKF, canonical vault/export/refresh and reviewed synchronization.
+- [Plugin-owned memory operation](.okf/context/memory/routing.md) — scoped routing, generic repository OKF, canonical vault/export/refresh and reviewed synchronization.
 - [Offline OKF format knowledge](docs/context-format.md#plugin-owned-offline-format-knowledge) — verified specification/license packaging, offline examples, profile boundaries and reviewed upstream upgrades.
 - [Optional source evidence](docs/canonical-context.md#source-policy-and-presentation) — retain useful supporting material and genuine links without blanket citations.
 - [Metadata naming and JSON format](docs/metadata-layout.md) — dot-prefixed support metadata, readable JSON and the current export format.
 - [Canonical section context](docs/canonical-context.md) — current schema, reviewed note/batch maintenance, export review and migration from duplicated operational records.
-- [Context maintained by the working agent](docs/agent-context.md) — current direction: commit-linked intent, explicit project creation and scoped context transfer into repositories.
+- [Context maintained by the working agent](.okf/context/memory/agent-owned-context.md) — current direction: commit-linked intent, explicit project creation and scoped context transfer into repositories.
 - [Tasks and preference learning](docs/tasks-and-priorities.md) — planned standalone tasks, central project to-dos and informative pairwise choices over existing work knowledge; portable evidence and correctable preferences, with Elo as an optional first model.
 - [Context export and workspace recovery](docs/migration.md) — readable OKF, selective encryption, retained checkpoints and repository recovery.
 - [Historical conversation names and context links](docs/context-format.md#readable-conversation-names-and-linked-context) — opt-in import compatibility, stable identities and source-backed Markdown relationships; current stores use distilled outcomes.
@@ -54,7 +58,7 @@ normal code layout.
 - [Historical conversation consolidation](docs/context-format.md#consolidated-conversation-exports) — opt-in compatibility output with retained adapter evidence, conservative duplicate reconciliation and reported ordering uncertainty.
 - [Historical conversation-owned supporting material](docs/context-format.md#conversation-owned-supporting-material) — opt-in nested reviews/subagents and pasted-file import compatibility, outside the current context store.
 - [Verified full context refresh](docs/context-format.md#verified-full-context-refresh) — prepare and verify a separate candidate, explicitly migrate readable paths, and apply only proven replacements and cleanup with a private recovery backup. The authorized local refresh and preservation checks passed.
-- [Memory-first plugin design](docs/plugin-memory.md) — onboard knowledge routing, retrieve scoped memories and curate them with the working agent, before Gmail.
+- [Memory-first plugin design](.okf/context/memory/onboarding.md) — onboard knowledge routing, retrieve scoped memories and curate them with the working agent, before Gmail.
 - [Cross-machine continuity](docs/continuity.md) — planned open-project/task inventory and voice-driven creation of fresh tasks with resumption briefs on another machine.
 - [Plan and milestones](docs/plan.md) — scope, architecture, delivery order and decisions.
 - [Product specification](docs/specification.md) — requirement IDs and acceptance criteria.

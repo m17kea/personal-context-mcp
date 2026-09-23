@@ -6,7 +6,7 @@ earlier Elo proposal into preference learning over existing portable work
 knowledge. Elo is an interchangeable first-model option, not a product requirement.
 The standalone task command, central project to-dos and same-chat prompt remain
 required. See [decision 0018](decisions/0018-pairwise-preference-learning.md) and
-[agent-owned context](agent-context.md). Command syntax and numeric defaults below
+[agent-owned context](../.okf/context/memory/agent-owned-context.md). Command syntax and numeric defaults below
 remain recommendations; none of these commands or models is implemented.
 
 ## Existing work knowledge and one central view

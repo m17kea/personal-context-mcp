@@ -63,5 +63,5 @@ they cannot retract plaintext already present in old Git commits or other clones
 Report those limits and keep history removal separate from normal export.
 
 See [privacy and storage](../privacy-and-storage.md),
-[the memory-first design](../plugin-memory.md), and
+[the memory-first design](../../.okf/context/memory/onboarding.md), and
 [the specification](../specification.md).

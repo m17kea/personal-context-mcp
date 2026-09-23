@@ -56,5 +56,5 @@ the exact plan; see [the scope cleanup](0021-work-agent-scope-cleanup.md).
 The separate setup repository and installed skills remain in their existing owner.
 This cleanup does not apply live settings, uninstall tools or rewrite Git history.
 Retained work/agent compatibility runtime and checkpoints need a separate migration
-before retirement. See [plugin responsibilities](../plugin-memory.md),
+before retirement. See [plugin responsibilities](../../.okf/context/memory/onboarding.md),
 [migration and recovery](../migration.md) and [the context format](../context-format.md).

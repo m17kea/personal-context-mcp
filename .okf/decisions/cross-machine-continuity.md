@@ -12,7 +12,7 @@ sources:
     resource: "docs/decisions/0006-cross-machine-continuity.md"
     title: Cross-machine continuity request and proposed design
   - id: agent-owned-continuity
-    resource: "docs/decisions/0016-agent-owned-context.md"
+    resource: "../context/memory/decisions/agent-owned-context.md"
     title: Explicit project registration and working-agent checkpoints
 ---
 # Cross-machine continuity
@@ -41,4 +41,4 @@ PC-024 and PC-025 remain planned. See the [design](../../docs/continuity.md);
 this change did not enumerate unrelated chats, launch tasks or activate capture.
 
 [^continuity-design]: Cross-machine continuity request and proposed design, 2026-09-19.
-[^agent-owned-continuity]: [Decision 0016](../../docs/decisions/0016-agent-owned-context.md), 2026-09-20.
+[^agent-owned-continuity]: [Decision 0016](../context/memory/decisions/agent-owned-context.md), 2026-09-20.

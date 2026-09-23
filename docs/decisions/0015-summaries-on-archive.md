@@ -3,7 +3,7 @@
 Date: 2026-09-19. Requirements: PC-020, PC-022–PC-026, PC-028, PC-033.
 
 Status: superseded as the default workflow on 2026-09-20 by
-[the working-agent direction](0016-agent-owned-context.md). The active agent now
+[the working-agent direction](../../.okf/context/memory/decisions/agent-owned-context.md). The active agent now
 curates intent during work; an archive-triggered summariser is no longer a planned
 prerequisite. The capability research below remains historical evidence.
 

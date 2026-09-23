@@ -11,12 +11,12 @@ sources:
     resource: docs/decisions/0013-full-context-refresh.md
     title: Current authorization and preservation gates for the full refresh
   - id: agent-owned-direction
-    resource: docs/decisions/0016-agent-owned-context.md
+    resource: ../context/memory/decisions/agent-owned-context.md
     title: Current working-agent curation and repository knowledge routing
 ---
 # Reviewed formats and reimport
 
-Current direction, 2026-09-20: [agent-owned context](agent-owned-context.md)
+Current direction, 2026-09-20: [agent-owned context](../context/memory/decisions/agent-owned-context.md)
 supersedes routine raw ingestion and archive-triggered summarisation as the
 default workflow. The working agent maintains repository `.okf` knowledge with
 its implementation; personal-context retains Project hubs and personal context.
@@ -142,4 +142,4 @@ working-agent proposal on 2026-09-20. Use concise, curated intent/design and
 working-state notes rather than requiring another model to process saved chats.
 The proposed project interactions and staged commit validation are not yet
 implemented. Preserve the verified candidate and existing sources; see
-[decision 0016](../../docs/decisions/0016-agent-owned-context.md).
+[decision 0016](../context/memory/decisions/agent-owned-context.md).

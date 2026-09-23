@@ -1,7 +1,12 @@
+---
+type: Reference
+title: Plugin-owned memory routing and operation
+---
 # Plugin-owned memory routing and operation
 
-Status: owner-approved takeover, local installation, routing, consolidation and
-source/store retirement applied and verified. Requirement PC-052.
+Requirement PC-052. Scoped routing and reviewed local memory operations are
+implemented. Installation and retirement evidence belongs to the dated
+[takeover decision](decisions/plugin-memory-takeover.md).
 
 The Personal Context plugin replaces the standalone memory skill and the separate
 personal-memory destination. It must retain scoped recall before substantive work,
@@ -103,7 +108,7 @@ normal pushes at task completion; it does not authorize blanket staging of
 preexisting migration changes or unreviewed outgoing commits. A dirty migration
 remains unsynced until reconciled, even with `auto` configured. Report local saves,
 local commits and verified remote pushes separately. Follow the packaged
-[synchronization procedure](../plugins/personal-context/skills/okf-memory/references/sync.md)
+[synchronization procedure](../../../plugins/personal-context/skills/okf-memory/references/sync.md)
 for cooperative locking, exact-path staging, origin/privacy checks, coherent
 export groups, conflicts and remote verification. No background sync is installed.
 
@@ -116,14 +121,10 @@ Update only the applicable global memory instruction and source repository READM
 The plugin owns its skill source; no duplicate maintained copy belongs in a
 personal skills repository, and no bundled skills are copied.
 
-Deleting a named old remote is a separate destructive step requiring the owner's
-explicit authorization and verified recovery; a locally prepared candidate is
-insufficient evidence of completion. The approved takeover is now applied and
-verified locally: installed plugin manifest/skill files, scoped routing and consolidated
-context passed their checks. The standalone installation/source and former local
-and remote memory destination were retired after verified recovery. The skills
-source retirement was committed and pushed. Recovery copies remain outside Git.
-All 780 tests passed without skips. The private canonical store remains local and unsynced by the owner’s explicit choice.
-Fresh-task skill loading, public distribution, clean-machine onboarding acceptance, full voice continuation,
-higher-level project/task commands, priorities, Gmail and general MCP remain
-separate milestones. Public implementation changes remain local.
+Deleting a named old remote requires explicit authorization and verified recovery;
+a prepared candidate alone is insufficient evidence of completion. The historical
+approved takeover and its test evidence are recorded in [the takeover decision](decisions/plugin-memory-takeover.md).
+The later [source publication](../../decisions/initial-public-source-publication.md)
+is distinct from a supported distribution or tagged release. Fresh-task skill
+loading, clean-machine onboarding acceptance, voice continuation, semantic
+project/task commands, priorities, Gmail and general MCP remain separate milestones.

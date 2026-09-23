@@ -12,7 +12,7 @@ sources:
     resource: docs/decisions/0007-central-personal-store.md
     title: Central personal store decision and implementation scope
   - id: agent-owned-direction
-    resource: docs/decisions/0016-agent-owned-context.md
+    resource: ../context/memory/decisions/agent-owned-context.md
     title: Current routing of repository knowledge and personal project hubs
   - id: plugin-boundary
     resource: docs/decisions/0020-plugin-owned-operations.md
@@ -64,7 +64,7 @@ explicit authoritative home. Repository-free projects begin centrally; creating
 a first or additional repository transfers only relevant knowledge and updates
 central links after validation. Readable private content is not automatically
 approved for a public repository. These project interactions remain proposed.
-See [agent-owned context](agent-owned-context.md).[^agent-owned-direction]
+See [agent-owned context](../context/memory/decisions/agent-owned-context.md).[^agent-owned-direction]
 
 The earlier central-history migration below remains a record of its requested
 scope and implemented recovery tools. Routine transcript ingestion and the later
@@ -94,7 +94,7 @@ tests and remaining boundaries; no data or source identities belong in this publ
 memory.
 
 [^central-store-decision]: [Central personal store decision](../../docs/decisions/0007-central-personal-store.md), 2026-09-19.
-[^agent-owned-direction]: [Working-agent context decision](../../docs/decisions/0016-agent-owned-context.md), 2026-09-20.
+[^agent-owned-direction]: [Working-agent context decision](../context/memory/decisions/agent-owned-context.md), 2026-09-20.
 [^plugin-boundary]: [Plugin and context boundary](../../docs/decisions/0020-plugin-owned-operations.md), 2026-09-21.
 [^scope-cleanup]: [Work/agent scope cleanup](../../docs/decisions/0021-work-agent-scope-cleanup.md), 2026-09-21.
 

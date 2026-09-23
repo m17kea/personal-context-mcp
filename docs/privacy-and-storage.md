@@ -13,7 +13,7 @@ capture/sync, independent password-manager key recovery and cascading deletion
 remain incomplete. Local storage and selected cloud-model processing remain the
 user's choices; no cloud classifier is implied by this policy. A local MCP server
 does not make the model local. See [project-memory.md](project-memory.md) and
-[the next milestone](plugin-memory.md).
+[the next milestone](../.okf/context/memory/onboarding.md).
 
 ## Data placement
 
@@ -29,7 +29,7 @@ does not make the model local. See [project-memory.md](project-memory.md) and
 
 ## Threats to address before real data
 
-The owner requires sensitive context to remain readable locally as Markdown. Maintain a persistent OKF working vault outside Git, with `.md` files for ordinary and sensitive concepts. Export ordinary concepts as Markdown and sensitive concepts as ciphertext into the separate private repository. Reconcile retrieved versions without overwriting local edits. Local plaintext relies on owner-only permissions and device encryption; key locking alone does not remove it. See [the working-vault design](plugin-memory.md#readable-locally-protected-in-git).
+The owner requires sensitive context to remain readable locally as Markdown. Maintain a persistent OKF working vault outside Git, with `.md` files for ordinary and sensitive concepts. Export ordinary concepts as Markdown and sensitive concepts as ciphertext into the separate private repository. Reconcile retrieved versions without overwriting local edits. Local plaintext relies on owner-only permissions and device encryption; key locking alone does not remove it. See [the working-vault design](../.okf/context/memory/onboarding.md#readable-locally-protected-in-git).
 
 A mistaken commit can expose a private conversation; malicious mail can try to change tool behavior; a compromised model response can propose paths or recipients; a cloud model sees its submitted payload; a stolen unlocked device exposes readable local state. Encryption helps with remote storage and offline theft, but not with a running process legitimately holding decrypted content.
 
@@ -64,7 +64,7 @@ commits: protect subsequent exports, report affected history, and handle any
 history removal separately. Existing encrypted archives are not rewritten by
 adopting this policy.
 
-When source text is flagged as containing a credential, quarantine it locally and omit it from export/model processing with a content-free marker; a reviewed redacted version can be exported. Do not describe omitted sources as backed up. Detection is imperfect. Explicit source exclusions must reach capture, replay, curation and export through persistent exclusion markers, rather than merely suppressing a derived memory. Natural-language requests can arrive after initial queueing; upfront capture controls and honest already-persisted status are required. See [memory controls](plugin-memory.md#private-recall-and-curation).
+When source text is flagged as containing a credential, quarantine it locally and omit it from export/model processing with a content-free marker; a reviewed redacted version can be exported. Do not describe omitted sources as backed up. Detection is imperfect. Explicit source exclusions must reach capture, replay, curation and export through persistent exclusion markers, rather than merely suppressing a derived memory. Natural-language requests can arrive after initial queueing; upfront capture controls and honest already-persisted status are required. See [memory controls](../.okf/context/memory/onboarding.md#scoped-recall-and-publication).
 
 [GitHub's sensitive-data removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) explains why deleting a current file is insufficient: historical commits, clones and forks can retain copies. Define retention before ingestion. Rotate leaked credentials; removing Git history alone cannot revoke them.
 

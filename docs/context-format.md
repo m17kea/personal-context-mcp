@@ -183,7 +183,7 @@ or unreadable files locally and exclude credentials/private keys rather than
 encrypting everything unclassified. Related metadata and derived concepts need
 the same protection when they reveal sensitive details. A clean rule result does
 not guarantee complete semantic detection. See
-[selective encryption](plugin-memory.md#selective-encryption).
+[selective encryption](../.okf/context/memory/onboarding.md#selective-encryption).
 
 The selective export format preserves ordinary file paths and bytes. Each
 sensitive file has an opaque `.age` counterpart; its logical path and integrity

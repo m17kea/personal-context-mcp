@@ -2,7 +2,7 @@
 
 This implements a local capture and review pipeline (PC-009, PC-010, PC-011). It does not call a model, connect Gmail, run a general MCP service, or autonomously rewrite the specification.
 
-These commands still enroll one project. The next [memory-first plugin milestone](plugin-memory.md) adds onboarding for all new local Codex chats, including projectless chats, plus private OKF recall and curation. That broader capture mode is not implemented or enabled by this documentation.
+These commands still enroll one project. The next [memory-first plugin milestone](../.okf/context/memory/onboarding.md) adds onboarding for all new local Codex chats, including projectless chats, plus private OKF recall and curation. That broader capture mode is not implemented or enabled by this documentation.
 
 ## What it does
 

@@ -26,7 +26,7 @@ and unattended commit/push remain unimplemented. Preserve existing archives
 and snapshots. Do not infer remote setup or successful key backup from the
 design recommendation.[^design-review]
 
-The subsequent [memory-first decision](plugin-memory-first.md) records the
+The subsequent [memory-first decision](../context/memory/decisions/memory-before-email.md) records the
 owner's selective-encryption clarification: ordinary chats and concepts may be
 readable in private Git; sensitive/unclassified records use encryption. This
 supersedes blanket encryption as the future design, without changing existing

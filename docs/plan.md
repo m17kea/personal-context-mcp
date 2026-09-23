@@ -11,7 +11,7 @@ Apache-2.0, memory integration before Gmail and readable ordinary files with
 selective encryption. The latest direction uses the agent doing the work to
 maintain repository-local intent and design. It supersedes automatic conversation
 ingestion and archive summarisation as defaults. Command and enforcement details
-remain proposed; see [decision 0016](decisions/0016-agent-owned-context.md).
+remain proposed; see [decision 0016](../.okf/context/memory/decisions/agent-owned-context.md).
 
 ## Product goal
 
@@ -25,8 +25,8 @@ The first experience should be: install → onboard personal/repository routing 
 work in a repository → commit code with its OKF intent → resume from that knowledge.
 For ideas, use `new project` or `store as new project`; `create repo` scaffolds a
 first or additional repository and transfers its relevant design. These are desired
-interactions, not installed commands. See [agent-owned context](agent-context.md)
-and [memory-first design](plugin-memory.md).
+interactions, not installed commands. See [agent-owned context](../.okf/context/memory/agent-owned-context.md)
+and [memory-first design](../.okf/context/memory/onboarding.md).
 
 The owner also requests `new task` for smaller work without a project, open
 project tasks distilled centrally, and `prioritise` to learn relative preferences
@@ -286,9 +286,9 @@ recovery must be verified before retirement, and remote deletion retains its
 explicit authorization boundary. The takeover is applied and verified locally,
 including installed plugin manifest/skill-file verification, routing, consolidation and source/store
 retirement after verified recovery. Skills-source retirement was committed and
-pushed. All 780 tests passed without skips. The private canonical store remains local and unsynced by the owner’s explicit choice.
-Fresh-task skill loading remains unverified. Public implementation changes remain local. See
-[the guide](memory-takeover.md) and [decision 0027](decisions/0027-plugin-memory-takeover.md).
+pushed. All 780 tests passed without skips. At the 2026-09-21 takeover milestone, the private canonical store remained local and unsynced by the owner’s choice.
+Fresh-task skill loading remains unverified. Implementation changes were also local at that milestone; the later [public source baseline](../.okf/decisions/initial-public-source-publication.md) supersedes that publication-state observation. See
+[the guide](../.okf/context/memory/routing.md) and [decision 0027](../.okf/context/memory/decisions/plugin-memory-takeover.md).
 
 ## Retained format and import history
 
@@ -396,7 +396,7 @@ boundaries, unknown parent gaps and user edits. See
 private candidate checks passed, including all 533 tests with real encryption.
 The candidate remains unapplied. The owner first proposed summaries on archive
 ([decision 0015](decisions/0015-summaries-on-archive.md)), then replaced that default
-with curation by the working agent ([decision 0016](decisions/0016-agent-owned-context.md)).
+with curation by the working agent ([decision 0016](../.okf/context/memory/decisions/agent-owned-context.md)).
 Existing raw sources remain retained until an explicit, verified migration changes
 their destination. No archive-triggered summariser is needed for the current plan.
 
@@ -473,7 +473,7 @@ files. Local rules and exact-revision review are not a claim of complete semanti
 detection. Independent password-manager key recovery and ongoing automatic sync
 remain outstanding. See [privacy and storage](privacy-and-storage.md).
 
-The earlier all-new-local capture requirement is superseded as a default. Existing retained archives and explicitly configured collectors remain subject to their retention, enrollment and exclusion controls; this design change does not disable them or delete sources. Existing historical imports are optional. New knowledge comes from the working agent, and repository-free project saves are explicit. See [project-memory.md](project-memory.md) for legacy operation and [plugin-memory.md](plugin-memory.md) for the current scope.
+The earlier all-new-local capture requirement is superseded as a default. Existing retained archives and explicitly configured collectors remain subject to their retention, enrollment and exclusion controls; this design change does not disable them or delete sources. Existing historical imports are optional. New knowledge comes from the working agent, and repository-free project saves are explicit. See [project-memory.md](project-memory.md) for legacy operation and [plugin-memory.md](../.okf/context/memory/onboarding.md) for the current scope.
 
 ## Decisions and remaining choices
 
@@ -491,7 +491,7 @@ The earlier all-new-local capture requirement is superseded as a default. Existi
 | Private repository structure | Confirmed: OKF knowledge dominates the repository; root index and linked typed concepts, with passive support metadata under `.metadata/` (PC-053) |
 | Conversation names | Confirmed: readable ordinary filenames and folders without random strings. Retain source IDs in metadata; use explicit reviewed names when safe automatic naming is ambiguous. Existing paths require a separate migration to rename |
 | Conversation consolidation | Approved implementation: opt-in new export with one overview/transcript pair, retained adapter evidence and source-order checks. Report uncertainty; confirmed internal action reviews stay retained but leave the main conversation index and project-conversation links |
-| Reimport and replacement | Historical full refresh completed; nested-import candidate unapplied. The owner approved the exact bulk conversation cleanup, now applied and verified with curated knowledge and non-chat recovery preserved. Private recovery backup retained; no commit or push. Future changes still need review; see [decision 0019](decisions/0019-conversation-retention-cleanup.md) |
+| Reimport and replacement | Historical full refresh completed; nested-import candidate unapplied. The owner approved the exact bulk conversation cleanup, now applied and verified with curated knowledge and non-chat recovery preserved. Private recovery backup retained; no commit or push. Future changes still need review; see [decision 0019](../.okf/context/memory/decisions/distilled-context-retention.md) |
 | Current context authority | Confirmed: canonical section notes own all durable state and source/name evidence; export metadata and passive plugin requirement remain under `.metadata/`. Section maintenance and existing-store migration are applied and verified locally, with external recovery preservation and no commit, push or installation (PC-047–PC-048) |
 | Concept metadata | Confirmed: one stable ID, store/path-derived profile and section, explicit sensitive markers only, operational repository fields and project membership retained; descriptive context moves to the body, with unique evidence and unknown data preserved. Concise-metadata migration and installed-plugin refresh are applied and verified locally; 815 tests passed without skips, with external recovery and no commit or push (PC-055) |
 | Context relationships | Confirmed: cross-reference the entire context where genuine links exist, suitable for an Obsidian graph. Portable Markdown note links and evidence-labelled relations are implementation conventions; shared keywords alone do not establish a link |

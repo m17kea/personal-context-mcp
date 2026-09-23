@@ -1,14 +1,17 @@
 ---
 okf_version: "0.2"
 ---
-# Project memory
+# Personal Context project knowledge
+
+- [Project](project.md) — purpose, scope, capability and goals.
+- [Context by topic](context/index.md) — the representative memory topic and the remaining migration boundary.
+- [Reviewed structure proposal](context/knowledge-format/proposals/repository-context-structure.md) — approved layout, complete mapping and actual implementation scope.
+
+## Context awaiting topic migration
 
 - [Initial public source publication](decisions/initial-public-source-publication.md) - Approved single source baseline under Apache-2.0; tagged releases and supported distribution remain separate work.
 - [Tasks and personal priorities](decisions/tasks-and-priorities.md) - Standalone work, source-backed preference candidates and bounded pairwise choices; Elo is optional, execution readiness separate, commands planned.
-- [Conversation retention cleanup](decisions/conversation-retention-cleanup.md) - Approved current chat-export cleanup applied and verified; curated knowledge and recovery retained, without commit or push.
-- [Context maintained by the working agent](decisions/agent-owned-context.md) - Repository OKF with each agent commit; approved readable Project folders keep project-wide/repository-free context central, with folder migration and plugin skill update applied and verified locally. Semantic lifecycle commands remain planned.
 - [Git history recovery design](decisions/git-history-recovery.md) - Revised MVP repository layout, recovery boundaries and current implementation gap.
-- [Memory-first plugin](decisions/plugin-memory-first.md) - Approved standalone-workflow takeover preserves scoped routing, generic validation and reviewed sync; local package verification, consolidation and source/store retirement complete; fresh-task skill loading remains unverified. Earlier blanket capture remains superseded.
 - [Cross-machine continuity](decisions/cross-machine-continuity.md) - Track existing and new open work, then start fresh tasks on another machine using scoped briefs and a verified voice/host integration.
 - [Central work and agent store](decisions/central-personal-store.md) - Plugin prerequisite and work/agent scope; dedicated OS integration cleanup applied locally and verified, preserving ordinary Projects and external Repository references.
 - [OKF as the context structure](decisions/okf-primary-context.md) - Canonical notes own state/provenance; approved five-root refinement places typed Decisions with their owner, with migration applied and verified locally. Earlier canonical, Project-folder and empty-conversation migrations are also applied locally.

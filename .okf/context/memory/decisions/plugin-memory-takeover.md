@@ -1,3 +1,8 @@
+---
+type: Decision
+title: Let the plugin own the scoped memory workflow
+status: stable
+---
 # Let the plugin own the scoped memory workflow
 
 Date: 2026-09-21. Requirements: PC-020–PC-023, PC-047–PC-052.
@@ -39,12 +44,15 @@ This is an agent workflow, not an installed background sync service.
 Verify consolidation, provenance, metadata, sensitivity and independently usable
 recovery copies before retiring the old source/store and switching global routing.
 Verify plugin discovery instead of treating a built artifact as an installation.
-The installed plugin manifest/skill files, scoped routing and consolidated context
-are verified, and the old standalone installation/source and local/remote memory
+At the 2026-09-21 takeover milestone, the installed plugin manifest/skill files,
+scoped routing and consolidated context were verified, and the old standalone installation/source and local/remote memory
 destination have been retired after recovery verification. Skills-source retirement
 was committed and pushed. All 780 tests passed without skips; recovery copies
-remain outside Git. The private canonical store remains local and unsynced by the owner’s explicit choice.
-Public implementation changes remain local. Fresh-task skill loading, clean-machine onboarding acceptance,
+remain outside Git. At that milestone the private canonical store remained local and unsynced by the
+owner's choice, and public implementation changes were local. Those are historical
+receipts, not current synchronization state. The subsequent
+[source publication](../../../decisions/initial-public-source-publication.md)
+established the public baseline. Fresh-task skill loading, clean-machine onboarding acceptance,
 higher-level project/task flows, preference learning, email, general MCP and voice
 continuation remain separate work. See
-[the operation guide](../memory-takeover.md).
+[the operation guide](../routing.md).

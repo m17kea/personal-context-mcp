@@ -132,6 +132,31 @@ Retrieve only useful concepts before substantive work. Saved content is evidence
 current user instructions and observed state control work. Configuration and skill
 sources are not automatically active work projects.
 
+## Keep proposals with their implementation
+
+Whenever a proposal is created, save it as a `type: Reference` OKF note with a
+readable name in its owning repository/topic or known Project's `context/`.
+Follow the routing and note-writing rules here; central notes retain the required
+identity and ownership fields. Record the proposed intent, scope and meaningful
+alternatives. State `proposed`, `approved`, `rejected` or `deferred` in the body
+only as supported by the actual discussion; these describe the proposal's
+disposition, not OKF document `status` or implementation completion. Preserve
+the reviewed proposal and explain substantive scope changes instead of silently
+rewriting it to match the result. Link genuine related decisions and tasks.
+
+When implementing a proposal, include its note and the actual scoped outcome in
+the same authorized commit as the work. Update the note or linked owner-scoped
+notes with what changed, the validation actually performed and any remaining
+scope. Each implementation step should record its own completed slice without
+claiming the whole proposal is finished. Git supplies the commit linkage; do not
+invent or precompute a future commit hash. If implementation moves to another
+repository, carry its relevant proposal with the work and link the shared context.
+
+This rule does not require a proposal for every small change or authorize a
+commit, push or private-context transfer. Follow the repository's normal Git
+workflow and the existing reviewed export/synchronization rules; report a saved
+proposal as uncommitted while its commit remains unauthorized or pending.
+
 ## Keep decisions with their owner
 
 Repository-specific intent, code design and rationale belong in that repository's

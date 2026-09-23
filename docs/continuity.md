@@ -1,7 +1,7 @@
 # Continue open work on another machine
 
 Updated: 2026-09-21. Requirements: PC-020–PC-027, PC-034–PC-036, PC-045–PC-046.
-Status: proposed design, not implemented. The owner wants personal-context to identify open work and its repositories, then use ChatGPT voice on a new machine to create fresh tasks and continue it. The latest [agent-owned context design](agent-context.md) provides explicit project registration and working-agent checkpoints; automatic chat ingestion is no longer the default.
+Status: proposed design, not implemented. The owner wants personal-context to identify open work and its repositories, then use ChatGPT voice on a new machine to create fresh tasks and continue it. The latest [agent-owned context design](../.okf/context/memory/agent-owned-context.md) provides explicit project registration and working-agent checkpoints; automatic chat ingestion is no longer the default.
 
 ## Portable project and conversation inventory
 

@@ -1,11 +1,17 @@
+---
+type: Reference
+title: Memory before email
+---
 # Memory before email
 
-Updated: 2026-09-21. Requirements: PC-002, PC-008–PC-009, PC-019–PC-027,
-PC-029–PC-031, PC-034–PC-046. Status: revised design with packaged skills and
-local prototypes; the coordinated commands, commit gate and sync are planned.
-[Agent-owned context](agent-context.md) is the current workflow. The earlier
-all-new-local capture and archive-summary defaults are superseded by
-[decision 0016](decisions/0016-agent-owned-context.md).
+Requirements: PC-002, PC-008–PC-009, PC-019–PC-027, PC-029–PC-031,
+PC-034–PC-046 and PC-052. Scoped memory, reviewed synchronization guidance,
+selective export and local recovery are implemented. Coordinated semantic
+commands, the staged commit gate, clean-machine onboarding acceptance and voice
+continuation remain planned. [Agent-owned context](agent-owned-context.md) is the
+accepted workflow; [routing](routing.md) describes current operations. Earlier
+all-new-local capture and archive-summary defaults were superseded by
+[the agent-owned decision](decisions/agent-owned-context.md).
 
 ## The experience
 
@@ -28,20 +34,23 @@ context; Elo is only an interchangeable first-model proposal and supplies no
 uncertainty estimate here. Keep blocked preference separate from executable-now
 recommendations. Private durable choices and portable inferred state support
 inspection, correction, removal, reset and rebuild while versioned model caches
-remain replaceable. See [tasks and preference learning](tasks-and-priorities.md)
-and [decision 0018](decisions/0018-pairwise-preference-learning.md); this is planned.
+remain replaceable. See [tasks and preference learning](../../../docs/tasks-and-priorities.md)
+and [decision 0018](../../../docs/decisions/0018-pairwise-preference-learning.md); this is planned.
 
 Personal-context remains the central home for work and agent preferences, agent
 setup, early ideas, project overviews and repository links. Each repository owns
 the decisions relevant to its implementation. Shared design has one named home,
 with links from other repositories. Short checkpoints preserve unfinished work
 and identify uncommitted/unpushed artifacts for later continuation. The voice
-experience still requires a demonstrated host adapter; see [continuity](continuity.md).
+experience still requires a demonstrated host adapter; see [continuity](../../../docs/continuity.md).
 
 Use the current chat's context instead of rereading full transcripts or scheduling
 a second model to summarise them. This still costs curation tokens; the design
 avoids duplicate processing and keeps durable knowledge focused. Existing import
-and capture tools remain optional compatibility paths, with retained data untouched.
+and capture tools remain optional compatibility paths. This workflow does not
+authorize new retention or deletion; the separately approved
+[conversation cleanup](decisions/distilled-context-retention.md) records the
+historical changes to stored imports.
 
 The existing `okf-memory` workflow already routes project knowledge to repository
 `.okf/` bundles and personal knowledge to a configured private store. The plugin
@@ -55,10 +64,11 @@ configuration or memory content in the public plugin.
 The owner accepts that personal-context depends on this plugin. The target root
 `AGENTS.md` declares the prerequisite and supported plugin/format compatibility.
 All executable business logic belongs in the plugin: skills guide the working
-agent, and tested code performs validation, encryption, reconciliation, ranking,
-repository recovery and agent-context backup/restore. The target context repository carries no
+agent, and tested code performs implemented validation, encryption, reconciliation
+and work/agent recovery operations. Future ranking logic also belongs there;
+preference-learning implementation remains planned. The target context repository carries no
 copied runtime or executable fallback. See
-[decision 0020](decisions/0020-plugin-owned-operations.md) (PC-045–PC-046).
+[decision 0020](../../../docs/decisions/0020-plugin-owned-operations.md) (PC-045–PC-046).
 
 Personal-context owns work OKF, declarative agent configuration and preferences,
 repository references, choices and evidence, plus minimal encrypted transport and
@@ -72,13 +82,15 @@ approved cleanup removed the dedicated adapter, generated category and setup/bac
 artifacts from the current implementation and context trees. Ordinary Projects and
 Repository references remain, including work about an OS. A neutral `reference`
 role records an external repository without creating a Project or linking its
-configuration into persona/agent setup. The exact plan was approved, applied locally and verified. See [the scope cleanup](decisions/0021-work-agent-scope-cleanup.md).
+configuration into persona/agent setup. The exact plan was approved, applied locally and verified. See [the scope cleanup](../../../docs/decisions/0021-work-agent-scope-cleanup.md).
 
-Retained work/agent snapshots remain data. The approved [plugin-owned recovery
-migration](plugin-recovery.md) uses a separate built plugin and removed the copied
+Work/agent snapshots are data when retained. The approved [plugin-owned recovery
+migration](../../../docs/plugin-recovery.md) uses a separate built plugin and removed the copied
 runtime and dedicated implementation bundle. Local application and standalone
-recovery verification are complete; installation/onboarding and voice reinstatement
-remain planned. No live settings were changed.
+recovery verification are complete; local installation is verified; clean-machine onboarding acceptance and voice
+reinstatement remain planned. That historical recovery migration did not apply live settings. Later plugin
+installation and memory routing changes are recorded separately in
+[the takeover decision](decisions/plugin-memory-takeover.md).
 
 ## Onboarding
 
@@ -123,7 +135,7 @@ legacy capture, migrate old archives, or overwrite another memory configuration.
 | Personal-context OKF and transport data | Retain work knowledge, desired agent setup/preferences, repository/capability references, evidence and necessary encrypted format/recovery metadata; no executable business logic or duplicated OS preferences. |
 
 The detailed same-commit contract, proposed trailer and project transfer steps live
-in [agent-owned context](agent-context.md). Repository visibility, authorization,
+in [agent-owned context](agent-owned-context.md). Repository visibility, authorization,
 partial staging and multi-repository failures are part of that contract. A skill
 alone cannot guarantee every client records intent for every commit.
 
@@ -166,7 +178,7 @@ Recheck every revision before staging, including user-edited files. Bind classif
 
 If captured text is flagged as containing a credential, quarantine the record locally, exclude it from export/model processing and report a content-free omission marker. A reviewed redacted copy may be exported; the original remains protected locally subject to deletion policy. Distinguish captured evidence from exportable evidence and never claim that an omitted record is remotely recoverable. Detection is imperfect, so source rules and explicit user flags remain necessary.
 
-Changing a previously ordinary chat to sensitive protects subsequent exports but cannot erase its earlier plaintext commits or other clones. Report that history exposure explicitly; coordinated history removal is a separate operation. Preserve legacy ciphertext while explicitly selected restored files pass through the new file-level policy. The existence of an encrypted checkpoint is not a sensitive label for every file it contains. See [privacy and storage](privacy-and-storage.md).
+Changing a previously ordinary chat to sensitive protects subsequent exports but cannot erase its earlier plaintext commits or other clones. Report that history exposure explicitly; coordinated history removal is a separate operation. Preserve legacy ciphertext while explicitly selected restored files pass through the new file-level policy. The existence of an encrypted checkpoint is not a sensitive label for every file it contains. See [privacy and storage](../../../docs/privacy-and-storage.md).
 
 ## Scoped recall and publication
 
@@ -201,8 +213,10 @@ or private settings into this public implementation as a setup shortcut.
 
 Inventory existing hooks before deliberately installing an enforcement or capture
 replacement. Installation does not authorize global hook changes or removing the
-standalone skill. Existing raw history, protected checkpoints and the unapplied
-nested-import candidate remain separate from this design revision. A later
+standalone skill. Existing raw history, protected checkpoints and historical import candidates
+remain outside the default workflow. The nested-import candidate was unapplied
+when the 2026-09-20 workflow decision was recorded; that is a dated observation,
+not a current inventory or activation instruction. A later
 storage migration needs its own exact, verified plan.
 
 ## First usable release gate
@@ -238,7 +252,7 @@ host/version:
 
 Build the repository commit-intent slice first, then explicit project/task commands,
 central to-dos and pairwise preference learning; then repository scaffolding and
-context transfer. Packaging, sync and recovery
-remain release gates. Existing history adapters, capture hooks, selective export
+context transfer. Supported distribution, clean-machine onboarding, synchronization acceptance
+and recovery demonstrations remain release gates. Existing history adapters, capture hooks, selective export
 and local recovery are prototypes, not evidence that these new commands or commit
-enforcement already work. See [migration.md](migration.md) for implemented commands.
+enforcement already work. See [migration.md](../../../docs/migration.md) for implemented commands.
