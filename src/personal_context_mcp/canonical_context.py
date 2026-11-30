@@ -355,7 +355,7 @@ def validate_files(files, *, protected_paths=frozenset()):
         return report
     paths = {path for path in files if _path(path)}
     names = paths | {path for path in protected if _path(path)}
-    project_folders = owned_decisions = memory_routing = concise = False
+    project_folders = owned_decisions = memory_routing = concise = ssh_backups = False
     if not is_canonical(files):
         error(REQUIREMENT_PATH, "missing-canonical-profile")
     else:
@@ -364,6 +364,7 @@ def validate_files(files, *, protected_paths=frozenset()):
         owned_decisions = "owned-decisions-v1" in requirement["required_capabilities"]
         memory_routing = "memory-routing-v1" in requirement["required_capabilities"]
         concise = "concise-metadata-v1" in requirement["required_capabilities"]
+        ssh_backups = "ssh-key-backup-v1" in requirement["required_capabilities"]
         from .plugin_runtime import CAPABILITIES, OWNED_DECISION_PREREQUISITES
         if (set(requirement) != {"format", "plugin", "runtime_contract", "required_capabilities"}
                 or type(requirement.get("runtime_contract")) is not int or requirement["runtime_contract"] != 1
@@ -384,6 +385,16 @@ def validate_files(files, *, protected_paths=frozenset()):
             error("[invalid-path]", "invalid-path")
             continue
         parts = PurePosixPath(path).parts
+        if path.startswith(".metadata/ssh-backups/"):
+            from .ssh_backup import is_backup_path, validate_ciphertext
+            if not ssh_backups or not is_backup_path(path):
+                error(path, "unsupported-ssh-backup-path-or-capability")
+            else:
+                try:
+                    validate_ciphertext(data)
+                except (ValueError, TypeError):
+                    error(path, "invalid-encrypted-ssh-backup")
+            continue
         if parts[0] in SECTIONS and parts[0] not in current_sections:
             error(path, "retired-section-not-allowed")
             continue

@@ -502,6 +502,10 @@ def _export(files, protected, destination, cipher, public_root):
     from .section_export import _records, _propagate_records
     if not validate_files(files, protected_paths=protected)['valid']:
         raise ValueError('Canonical export does not conform')
+    from .ssh_backup import is_backup_path, verify_bytes
+    for path, data in files.items():
+        if is_backup_path(path):
+            verify_bytes(data, cipher)
     records = _records(files)
     for record in records:
         if record['path'] in protected and record['sensitivity']=='ordinary':

@@ -1,6 +1,6 @@
 {
   "name": "personal-context",
-  "version": "0.2.4+codex.20260923082622",
+  "version": "0.2.5+codex.20261130",
   "description": "Canonical OKF sections, selective export and portable context recovery prototypes.",
   "skills": "./skills/",
   "author": {

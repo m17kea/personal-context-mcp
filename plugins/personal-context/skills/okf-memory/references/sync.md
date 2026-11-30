@@ -40,7 +40,10 @@ the current repository and new export, inspect its private `plan.json`, then use
 `section apply-refresh --plan PLAN --backup NEW_PRIVATE_BACKUP` with the encryption
 configuration. The main skill gives the complete flags. Changed inputs require
 fresh preparation. The vault,
-keys, configuration and decrypted sensitive notes never become Git input.
+plaintext keys, recovery identities, configuration and decrypted sensitive notes
+never become Git input. Explicit SSH recovery assets are the sole dedicated key
+backup exception: only the plugin-created encrypted `.metadata/ssh-backups/`
+payloads enter the reviewed canonical export under `ssh-key-backup-v1`.
 
 A valid export is not automatically approved for public disclosure. The destination
 must remain the configured private repository, and explicit sensitivity, revealing

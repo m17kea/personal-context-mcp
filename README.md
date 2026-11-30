@@ -11,7 +11,8 @@ provides scoped memory routing, an offline OKF reference and authoring skill,
 canonical Markdown note maintenance, and Project/Repository validation. Its CLI
 supports reviewed note changes, selective Git exports, exact refresh with recovery
 backups, and restoration into a readable local vault. Ordinary context stays
-readable; sensitive files are encrypted on export.
+readable; sensitive files are encrypted on export. Explicit SSH recovery backups
+remain encrypted both in the local vault and in the private Git export.
 
 Gmail and other email providers, MCP transport, semantic project/task commands,
 pairwise prioritisation, commit-intent enforcement, voice continuation and
@@ -68,6 +69,7 @@ normal code layout.
 - [Privacy and storage](docs/privacy-and-storage.md) — what belongs in each repository.
 - [Project memory setup and operation](docs/project-memory.md) — encrypted capture, recovery, status and proposal review.
 - [Backup and recovery](docs/backups.md) — encrypted Git snapshots, separate key recovery and restore drills.
+- [Encrypted SSH key backups](docs/ssh-backups.md) — explicitly selected OpenSSH keys, encrypted recovery assets and fresh-directory restoration.
 
 ## Try the offline prototype
 
@@ -108,8 +110,10 @@ configuration. The separate private `personal-context` repository holds distille
 OKF concepts and their source provenance in readable form. Only sensitive files
 are encrypted on export to Git. The accepted sensitive categories are explicitly
 marked private content plus financial, medical and intimate details. Ambiguous or
-unsupported files stay local for review; credentials and private keys never enter
-Git, including encrypted exports.
+unsupported files stay local for review; credentials and private keys remain
+excluded from ordinary notes and exports. The explicit [SSH backup workflow](docs/ssh-backups.md)
+is the bounded exception: only its encrypted recovery assets enter private Git.
+Plaintext keys, tokens and the backup decryption identity remain outside Git.
 
 The file-level export gate uses local rules and revision-bound review. It does not
 claim perfect semantic detection or start automatic synchronization. Sensitive

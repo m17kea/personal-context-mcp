@@ -52,7 +52,12 @@ def _load_vault(vault):
 def _records(files):
     records = []
     for path, data in sorted(files.items()):
-        result = classify_bytes(data)
+        from .ssh_backup import is_backup_path, validate_ciphertext
+        if is_backup_path(path):
+            validate_ciphertext(data)
+            result = {"sensitivity": "ordinary", "reasons": ["already-encrypted-ssh-backup"]}
+        else:
+            result = classify_bytes(data)
         if path.endswith(".md") and data.startswith((b"---\n", b"---\r\n", b"\xef\xbb\xbf---")):
             metadata, _body = parse_note(data)
             if metadata.get("pc_sensitivity") == "sensitive" and result["sensitivity"] == "ordinary":
@@ -161,6 +166,13 @@ def export_plan(plan, destination, cipher=None, public_root=None):
         _fail("section-export-requires-separate-roots")
     with _vault_lock(vault):
         files = _load_vault(vault)
+        # Only this dedicated recovery format may carry keys. Authenticate its
+        # ciphertext before Git export; a plausible age header is not proof of
+        # encryption or a restorable backup. Ordinary note gates are unchanged.
+        from .ssh_backup import is_backup_path, verify_bytes
+        for path, data in files.items():
+            if is_backup_path(path):
+                verify_bytes(data, cipher)
         if set(files) != set(reviewed):
             _fail("vault-membership-changed-prepare-and-review-again")
         floors = _records(files)

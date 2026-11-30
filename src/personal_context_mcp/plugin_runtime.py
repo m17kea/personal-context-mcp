@@ -7,7 +7,7 @@ been verified or that a matching plugin build has been released.
 from .memory_io import read_json
 
 PLUGIN = "personal-context"
-VERSION = "0.2.4"
+VERSION = "0.2.5"
 RUNTIME_CONTRACT = 1
 REQUIREMENT_FORMAT = "personal-context-plugin-requirement/v1"
 CAPABILITIES = (
@@ -21,6 +21,7 @@ CAPABILITIES = (
     "owned-decisions-v1",
     "memory-routing-v1",
     "concise-metadata-v1",
+    "ssh-key-backup-v1",
 )
 OWNED_DECISION_PREREQUISITES = frozenset({"canonical-okf-v1", "distilled-context-v1", "project-folders-v1"})
 FORMATS = (
@@ -35,6 +36,7 @@ FORMATS = (
     {"format": "personal-context-owned-decisions", "version": 1},
     {"format": "personal-context-routing/v1", "version": 1},
     {"format": "personal-context-concise-metadata", "version": 1},
+    {"format": "personal-context-ssh-key-backup", "version": 1},
 )
 
 
@@ -46,13 +48,15 @@ def requirement_document(capabilities=None, *, canonical=False):
     """Return the passive prerequisite for currently supported recovery data."""
     selected = (list(capabilities) if capabilities is not None else
                 [value for value in CAPABILITIES
-                 if value not in {"project-folders-v1", "distilled-context-v1", "owned-decisions-v1", "memory-routing-v1", "concise-metadata-v1"}
+                 if value not in {"project-folders-v1", "distilled-context-v1", "owned-decisions-v1", "memory-routing-v1", "concise-metadata-v1", "ssh-key-backup-v1"}
                  and (canonical or value != "canonical-okf-v1")])
     if (any(type(value) is not str or value not in CAPABILITIES for value in selected)
             or len(set(selected)) != len(selected)
             or ("owned-decisions-v1" in selected and not OWNED_DECISION_PREREQUISITES.issubset(selected))
             or ("concise-metadata-v1" in selected and "canonical-okf-v1" not in selected)):
         raise PluginRequirementError("Unsupported plugin requirement capabilities.")
+    if "ssh-key-backup-v1" in selected and "canonical-okf-v1" not in selected:
+        raise PluginRequirementError("SSH backup capability requires canonical context.")
     return {"format": REQUIREMENT_FORMAT, "plugin": PLUGIN,
             "runtime_contract": RUNTIME_CONTRACT,
             "required_capabilities": selected}
@@ -77,6 +81,8 @@ def _requirement(path):
             or ("owned-decisions-v1" in value["required_capabilities"]
                 and not OWNED_DECISION_PREREQUISITES.issubset(value["required_capabilities"]))
             or ("concise-metadata-v1" in value["required_capabilities"]
+                and "canonical-okf-v1" not in value["required_capabilities"])
+            or ("ssh-key-backup-v1" in value["required_capabilities"]
                 and "canonical-okf-v1" not in value["required_capabilities"])):
         raise PluginRequirementError("Plugin requirement is unsupported; install a compatible Personal Context plugin before changing the store.")
     return value

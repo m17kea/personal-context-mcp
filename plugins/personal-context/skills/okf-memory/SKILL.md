@@ -288,7 +288,8 @@ updates are not permission to perform that migration.
 Ordinary text stays readable in Git. Explicitly private content and financial,
 medical or intimate details remain readable in the local vault and are encrypted
 at export, including revealing linked metadata. Never place credentials or keys
-in notes or exports; never ask the owner to paste a recovery key into chat.
+in notes or ordinary exports; never ask the owner to paste a recovery key into
+chat. Explicit SSH recovery uses only the dedicated encrypted workflow below.
 
 Run `section prepare-export --vault VAULT --output NEW_PRIVATE_PREPARATION`, inspect
 the bounded private plan, then `section export --plan PREPARATION/plan.json
@@ -324,6 +325,52 @@ selective export and exact refresh; Git receives only the verified export.
 `auto` does not authorize blanket staging of preexisting migration changes or
 unreviewed outgoing commits. Report that work as unsynced until reconciled, while
 preserving the chosen policy. Only claim a push after remote verification.
+
+## Back up SSH keys when explicitly requested
+
+Use `ssh-backup create` only for a user's explicit SSH-key backup request. This is
+the narrow `ssh-key-backup-v1` exception to credential exclusion, not permission
+to put keys in Markdown, ordinary export inputs or model context. Require a
+compatible trusted plugin; do not reproduce backup logic in the context store.
+
+Resolve the private vault and `encryption_config` first. Select the requested
+OpenSSH private-key file paths without displaying their contents. Run
+`ssh-backup create --vault VAULT --name GENERIC_NAME --key KEY_PATH
+--config ENCRYPTION_CONFIG`, repeating `--key` for each file. The command includes
+paired `.pub` files when present unless `--no-public` is supplied; it preserves
+existing key passphrase protection. The recovery identity is required for
+decrypt-and-compare verification before writing. Existing names, unsupported key
+formats and unsafe source files fail rather than being overwritten or converted.
+Supported sources are software Ed25519, RSA and NIST ECDSA OpenSSH containers,
+unencrypted or using bcrypt with AES CTR/CBC; PEM and hardware-backed keys are
+unsupported. The backup recipient must be one age X25519 recipient.
+
+The dedicated `.metadata/ssh-backups/GENERIC_NAME.age` asset keeps key bytes and
+source filenames encrypted even in the editable vault. Its generic backup name,
+size and change history remain visible. Follow the normal reviewed canonical
+export, check, exact refresh and configured synchronization procedure; do not
+copy an unindexed archive into the Git checkout. Ordinary credential detection
+continues to exclude key material elsewhere. Keep the age identity outside both
+the vault and Git, with an independent recovery copy.
+
+Supply identity-backed encryption configuration for export and refresh; both
+authenticate backup payloads. A `section check` without a recovery identity only
+checks ciphertext structure and reports `ssh_backups_verified: false`. Existing
+backup paths and bytes are immutable during refresh; use a new snapshot name
+instead of replacing or deleting a prior backup.
+
+Use `ssh-backup verify --backup ASSET --config ENCRYPTION_CONFIG` for an in-memory
+verification summary. A requested recovery uses `ssh-backup restore --backup
+ASSET --destination NEW_PRIVATE_DIRECTORY --config ENCRYPTION_CONFIG`. Explicit
+`--recipient`, `--identity` and `--age-binary` options can replace configuration
+as appropriate. Restore only to a fresh directory outside Git; never overwrite
+an existing `.ssh` tree. Do not print restored keys. A normal context import keeps
+the backup encrypted; dedicated SSH restore is a separate explicit action.
+
+Record only the recovery location/procedure, dependencies and checks actually
+performed. Distinguish local decrypt/restore verification, verified remote backup
+and recovery using an independently obtained identity. Do not claim the last two
+from a local round trip, or infer remote SSH access from a recovered file.
 
 ## Organise existing Decisions
 

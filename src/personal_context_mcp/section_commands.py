@@ -104,7 +104,9 @@ def load_files(repository, cipher=None):
                     if metadata.get("pc_sensitivity") == "sensitive":
                         _fail("plaintext-git-needs-reviewed-selective-export")
             return ordinary, set()
-        return _inventory(root, private=True), set()
+        files = _inventory(root, private=True)
+        _verify_ssh_assets(files, cipher)
+        return files, set()
     transport.verify_export(root, cipher)
     with transport._root(root) as descriptor:
         manifest = transport._manifest(descriptor)
@@ -141,13 +143,30 @@ def load_files(repository, cipher=None):
         _propagate_records(records, files)
         if any(row["sensitivity"] != "ordinary" and row["path"] not in protected for row in records):
             _fail("export-protection-disagrees-with-declared-context")
+    _verify_ssh_assets(files, cipher)
     return files, protected
+
+
+def _verify_ssh_assets(files, cipher):
+    """Authenticate recovery artifacts when an explicit identity is supplied.
+
+    Ordinary note editing remains keyless and performs structural validation;
+    export and refresh additionally require recovery authentication.
+    """
+    if cipher is not None:
+        from .ssh_backup import is_backup_path, verify_bytes
+        for path, data in files.items():
+            if is_backup_path(path):
+                verify_bytes(data, cipher)
 
 
 def check(repository, cipher=None):
     files, protected = load_files(repository, cipher)
     report = validate_files(files, protected_paths=protected)
     report["transport_verified"] = (safe_path(repository) / MANIFEST_PATH).exists()
+    from .ssh_backup import is_backup_path
+    report["ssh_backups"] = sum(is_backup_path(path) for path in files)
+    report["ssh_backups_verified"] = bool(report["ssh_backups"] and cipher is not None)
     return report
 
 

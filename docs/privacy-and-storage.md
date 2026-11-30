@@ -1,10 +1,13 @@
 # Privacy and storage design
 
-Updated: 2026-09-19. The accepted storage baseline is readable ordinary context,
+Updated: 2026-11-30. The accepted storage baseline is readable ordinary context,
 with encryption applied only to sensitive files on the way into private Git.
 Sensitive means explicitly marked private content, plus financial, medical and
-intimate details. Credentials and private keys stay out of Git, including encrypted
-exports. See [the policy correction](decisions/0009-readable-by-default.md).
+intimate details. Credentials and private keys remain excluded from ordinary
+exports. PC-060 adds the explicit [encrypted SSH backup exception](ssh-backups.md):
+only dedicated encrypted recovery assets may enter private Git. Plaintext keys,
+other credentials and the age recovery identity stay outside Git. See the earlier
+[policy correction](decisions/0009-readable-by-default.md).
 
 The legacy project-memory collector and migration checkpoint encrypt retained
 records; their format is preserved for recovery, not adopted as the baseline for
@@ -23,6 +26,7 @@ does not make the model local. See [project-memory.md](project-memory.md) and
 | Curated personal facts and tasks | Private working vault and `personal-context` export repository | Ordinary OKF readable at category paths; sensitive files encrypted under `.metadata/export/`; derived concepts inherit relevant source sensitivity |
 | Conversation exports | Local retained archive with verified enrollment or explicit import | Ordinary Markdown and JSON readable; sensitive files and revealing metadata encrypted; ambiguous/unsupported files held locally; Git history retains exported versions |
 | Raw email/attachments | Minimal local cache; attachments off initially | No automatic raw-email history in Git |
+| Explicit SSH key backups | Plugin-created encrypted asset in the private vault and canonical export | Only dedicated `ssh-key-backup-v1` assets; never plaintext keys or memory notes |
 | OAuth refresh tokens / encryption keys | Protected local credential storage; separate password-manager recovery selected | Never in either repository, including encrypted exports |
 | Sync state, search/embedding indexes | Protected local derived store | Rebuildable; never publish |
 | Model prompts, traces, crash reports | Minimized, redacted operational data | Opt-in diagnostics; no bodies by default |
@@ -48,8 +52,9 @@ for legacy recovery. Their opaque object storage does not dictate the primary
 representation of ordinary knowledge. A separate selective export can read an
 authorized local restore, apply the current policy and produce readable OKF and
 supporting files without changing the old checkpoint. A third backup repository
-is optional. Identities and credentials remain outside every repository and every
-export, including encrypted payloads. See [backups.md](backups.md) for what Git can
+is optional. Recovery identities and general credentials remain outside every
+repository and export; PC-060 is the explicit dedicated SSH backup exception.
+See [backups.md](backups.md) for what Git can
 and cannot protect. Personal names and inferred facts are often not detected as
 secrets.
 

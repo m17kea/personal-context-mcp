@@ -65,6 +65,24 @@ copied code. Local installation is now verified under PC-052; public distributio
 fresh-task skill loading, clean-machine onboarding acceptance and voice reinstatement remain planned. See [decision 0020](decisions/0020-plugin-owned-operations.md) and
 [the scope cleanup](decisions/0021-work-agent-scope-cleanup.md).
 
+## Approved encrypted SSH recovery slice
+
+PC-060 adds a user-requested, dedicated workflow for encrypted SSH private-key
+backups. Keep selected OpenSSH files and their names encrypted before they enter
+the editable vault, preserve the opaque assets through canonical export/refresh
+and context import, and restore only into a fresh owner-only directory outside
+Git. Ordinary notes and capture continue excluding credentials. The age recovery
+identity remains independently stored outside the context store.
+
+This bounded exception supersedes the earlier blanket ciphertext prohibition
+only for `ssh-key-backup-v1` assets. It does not introduce generic secret storage,
+automatic SSH discovery, OS setup recovery or public-source publication.
+The local implementation passed all 866 tests without skips using real age.
+Independent review and standalone disposable-key refresh/re-export tests passed.
+Installed-plugin refresh, actual backup and synchronization outcomes require
+their own operational evidence. See [the recovery workflow](ssh-backups.md)
+and [the decision](../.okf/decisions/encrypted-ssh-key-backups.md).
+
 ## Current canonical-store slice
 
 The owner has authorized moving remaining durable supporting information into
@@ -461,7 +479,9 @@ explicitly private content and financial, medical or intimate details. Assess
 each file revision before Git object creation. Hold ambiguous or unsupported
 files locally rather than imposing encryption on everything unclassified.
 Derived memories and metadata carrying the same details inherit protection.
-Credentials and private keys are never exported, including in ciphertext.
+Credentials and private keys remain excluded from ordinary exports. PC-060
+permits only explicitly requested dedicated encrypted SSH recovery assets;
+plaintext keys, tokens and the age recovery identity remain outside Git.
 
 Git commits provide retained versions, and a verified push supplies the off-device
 copy. A third repository or additional backup service is optional. Running capture
@@ -500,7 +520,7 @@ The earlier all-new-local capture requirement is superseded as a default. Existi
 | Runtime | Proposed: Python helpers and local stdio MCP; workers only for later email/sync or optional adapters, not chat summarisation |
 | Git host | Private GitHub context repository established for the recovery prototype; public project hosting/release setup remains separate |
 | OAuth distribution | Personal developer client first; shared verified client as public-release workstream |
-| Encryption | Confirmed: ordinary files stay readable; encrypt explicitly private content plus financial, medical and intimate details on export to Git. Credentials/private keys never enter Git. Legacy readers remain available; canonical migration retires duplicate current checkpoint copies with external recovery preservation; selective export and independent key recovery have separate acceptance evidence |
+| Encryption | Confirmed: ordinary files stay readable; encrypt explicitly private content plus financial, medical and intimate details on export to Git. Credentials/private keys remain excluded from ordinary exports; PC-060 allows only dedicated encrypted SSH recovery assets. Legacy readers remain available; canonical migration retires duplicate current checkpoint copies with external recovery preservation; selective export and independent key recovery have separate acceptance evidence |
 | Cloud model | Unselected; assess model terms, retention, cost and extraction evaluation before connection |
 | Email selection / archive retention | Email selection remains unselected. Confirmed chat-archive retention: until explicitly deleted |
 | Cloud hosting | Deferred until always-on operation is worth the added data/credential boundary |

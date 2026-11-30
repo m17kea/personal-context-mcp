@@ -41,8 +41,10 @@ retired standalone skill or retired memory origin as a competing authority.
    If `.metadata/export/manifest.json` exists, use `context verify-export` and
    `context import-export --export CHECKOUT --destination NEW_PRIVATE_DIRECTORY`
    with `--identity KEY_PATH` to restore sensitive editable Markdown outside Git.
-   Keep keys and credentials outside Git and model context; never ask the user to
-   paste them into chat. Normal account sign-in and a supported voice host are prerequisites.
+   Keep plaintext keys, recovery identities and credentials outside Git and model
+   context; never ask the user to paste them into chat. Dedicated SSH recovery
+   assets remain encrypted during normal context import. Normal account sign-in
+   and a supported voice host are prerequisites.
 2. For legacy recovery artifacts, verify and restore the selected snapshot into a
    **new** private directory outside Git. Read recovery/coverage.json there. Report
    omitted sources, unsupported history, dirty/unpushed files and account integrations.
@@ -80,6 +82,18 @@ application's internal databases. Cloud-only
 ChatGPT history needs a supported export/import path. The prototype has no
 complete automatic continuation/lineage controller yet, so inspect existing
 tasks before repeating a batch after interruption.
+
+For an explicitly requested SSH-key recovery, check that the store and plugin
+support `ssh-key-backup-v1`. Obtain the independent age recovery identity outside
+the context store, then use the trusted launcher with `ssh-backup verify --backup
+ASSET --identity KEY_PATH --age-binary AGE`. Restore using `ssh-backup restore
+--backup ASSET --destination NEW_PRIVATE_DIRECTORY --identity KEY_PATH
+--age-binary AGE`. The `.metadata/ssh-backups/<name>.age` asset stays encrypted
+until this dedicated operation. The destination must be fresh and outside Git;
+do not overwrite an existing `.ssh` directory or print recovered keys. Existing
+SSH passphrases remain a separate requirement. Hardware-backed keys are not
+supported by this backup format. A byte-exact local restore does not prove remote hosts still accept
+the keys, nor that the decryption identity can be recovered after machine loss.
 
 Restoration does not prove synchronization. Keep ordinary export changes, local
 commits and verified remote state distinct. Follow the memory skill's

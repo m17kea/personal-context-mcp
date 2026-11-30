@@ -141,7 +141,7 @@ class PluginRecoveryTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         status = json.loads(result.stdout)
         self.assertTrue(status["compatible"])
-        self.assertEqual(status["version"], "0.2.4")
+        self.assertEqual(status["version"], "0.2.5")
         self.assertIn("project-folders-v1", status["capabilities"])
 
     def test_distilled_profile_is_supported_without_implicitly_upgrading_requirements(self):

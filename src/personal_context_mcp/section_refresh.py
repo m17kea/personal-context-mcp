@@ -48,9 +48,12 @@ def _boundaries(repository, export, public_root, private_root):
 def _logical(repository, cipher):
     from .section_commands import load_files
     from .section_export import _records
+    from .ssh_backup import is_backup_path
     if not (repository / MANIFEST_PATH).is_file():
         _fail("section-refresh-requires-selective-exports")
     files, protected = load_files(repository, cipher)
+    if cipher is None and any(is_backup_path(path) for path in files):
+        _fail("section-refresh-ssh-backups-require-authentication")
     if not validate_files(files, protected_paths=protected)["valid"]:
         _fail("section-refresh-requires-canonical-exports")
     # Export plans already perform this triage; recheck here so a hand-built or
@@ -76,10 +79,22 @@ def _logical(repository, cipher):
 
 
 def _preservation(old, new):
+    from .ssh_backup import is_backup_path
+
     old_files, old_ids, old_protected = old
     new_files, new_ids, new_protected = new
     if set(old_ids) - set(new_ids):
         _fail("section-refresh-cannot-remove-existing-identities")
+    # SSH recovery objects are already encrypted logical files, rather than
+    # protected notes with concept identities. Keep each snapshot immutable so
+    # a stale vault or an edited candidate cannot silently discard recovery.
+    # A replacement key set is a new snapshot under a new name.
+    for path, record in old_files.items():
+        if is_backup_path(path):
+            if path not in new_files:
+                _fail("section-refresh-cannot-remove-ssh-backups")
+            if any(record[key] != new_files[path][key] for key in ("sha256", "bytes")):
+                _fail("section-refresh-cannot-replace-ssh-backups")
     for path in old_protected:
         identity = old_files[path]["pc_id"]
         # A renamed concept keeps its floor by identity, and an existing path

@@ -30,9 +30,13 @@ def main():
     section_commands(commands)
     from .routing import add_commands as routing_commands, run as routing_run, RoutingError
     routing_commands(commands)
+    from .ssh_backup import add_commands as ssh_commands, run as ssh_run
+    ssh_commands(commands)
     args = parser.parse_args()
     try:
-        if args.command == "routing":
+        if args.command == "ssh-backup":
+            report = ssh_run(args)
+        elif args.command == "routing":
             report = routing_run(args)
         elif args.command == "section":
             report = section_run(args)
